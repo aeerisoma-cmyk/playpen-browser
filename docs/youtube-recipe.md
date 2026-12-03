@@ -1,13 +1,13 @@
 # Recipe: read YouTube search results
 
-Let an AI (or you) search YouTube and read the video titles, inside the agent-browser sandbox. Tested on real youtube.com on Dec 3, 2026.
+Let an AI (or you) search YouTube and read the video titles, inside the Playpen sandbox. Tested on real youtube.com on Dec 3, 2026.
 
 ## 1. Start the sandbox
 
-In the `agent-browser` folder:
+In the `playpen-browser` folder:
 
 ```bash
-node bin/agent-browser.js serve --allow "*.youtube.com" --max-steps 30
+node bin/playpen.js serve --allow "*.youtube.com" --max-steps 30
 ```
 
 Use the wildcard with quotes. `--allow youtube.com` alone does not work, because the site opens as `www.youtube.com`.
