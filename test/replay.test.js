@@ -45,6 +45,6 @@ test("report is self-contained and escapes script-breaking text", () => {
   };
   const html = buildReport(trace, null);
   assert.ok(!html.includes("</script><b>x"), "raw closing script tag must not appear in the embedded data");
-  assert.match(html, /agent-browser replay/);
+  assert.match(html, /Playpen replay/);
   assert.equal(describe({ action: "click", text: "Buy" }), 'click "Buy"');
 });
