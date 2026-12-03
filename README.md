@@ -2,7 +2,7 @@
 
 **A sandboxed browser for AI agents.** It gives an agent a real Chrome to click around in, but with the network closed by default, hard step limits, no saved state, and a full recording you can replay.
 
-![Replay viewer showing a hostile page](docs/replay-hostile.png)
+![Replay viewer showing a hostile page](docs/1-replay-hostile.png)
 
 Letting an agent browse is risky. Pages can load trackers, open popups, push downloads, show dialogs, or open sockets to send data out. And when something goes wrong you want to see exactly what the agent did. Playpen handles both:
 
