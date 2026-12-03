@@ -35,7 +35,7 @@ function buildReport(trace, runDir) {
     .replace(/</g, "\\u003c");
   const okCount = steps.filter((s) => s.ok).length;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>agent-browser replay</title><style>
+<title>Playpen replay</title><style>
 :root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--fg:#e6edf3;--dim:#8b949e;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#7c8cff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
 header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -56,7 +56,7 @@ main{flex:1;display:flex;min-height:0}
 button{background:var(--acc);color:#0d1117;border:0;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer}button.alt{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
 .hint{color:var(--dim);margin-left:auto}
 </style></head><body>
-<header><h1>agent-browser replay</h1>
+<header><h1>Playpen replay</h1>
 <span class="pill"><b>${steps.length}</b> steps</span><span class="pill"><b>${okCount}</b> ok</span>
 <span class="pill ${trace.blocked.length ? "bad" : ""}"><b>${trace.blocked.length}</b> requests blocked by policy</span>
 <span class="pill">${esc(trace.startedAt)}</span></header>
