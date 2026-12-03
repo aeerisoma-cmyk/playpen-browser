@@ -7,14 +7,14 @@ const path = require("node:path");
 
 function findChrome() {
   const candidates = [
-    process.env.AGENT_BROWSER_CHROME, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+    process.env.PLAYPEN_CHROME, process.env.AGENT_BROWSER_CHROME, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   ].filter(Boolean);
   for (const c of candidates) {
     if (c.includes("/") && fs.existsSync(c)) return c;
     try { return execFileSync("which", [c], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch {}
   }
-  throw new Error("Chrome/Chromium not found. Set AGENT_BROWSER_CHROME to its path.");
+  throw new Error("Chrome/Chromium not found. Set PLAYPEN_CHROME to its path.");
 }
 
 class Connection {
@@ -45,7 +45,7 @@ class Connection {
 
 async function launch({ headless = true, extraArgs = [] } = {}) {
   const chrome = findChrome();
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "agent-browser-"));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "playpen-"));
   const args = [
     `--user-data-dir=${profile}`, "--remote-debugging-port=0",
     "--no-first-run", "--no-default-browser-check", "--disable-extensions",
