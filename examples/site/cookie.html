@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Cookie jar</title></head>
+<body><p id="jar"></p>
+<script>
+  const before = document.cookie || "(empty)";
+  document.cookie = "session=secret123; path=/; max-age=3600";
+  document.getElementById("jar").textContent = "cookies on arrival: " + before;
+  try { localStorage.setItem("token", "abc"); } catch (e) {}
+</script></body></html>

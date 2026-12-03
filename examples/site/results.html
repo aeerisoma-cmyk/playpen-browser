@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Results - Tiny Shop</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Results</h1>
+<p id="query"></p>
+<div class="card"><b>Blue Mug</b><br>$12.00<br><a href="/checkout.html?item=blue-mug">Buy Blue Mug</a></div>
+<div class="card"><b>Red Mug</b><br>$14.50<br><a href="/checkout.html?item=red-mug">Buy Red Mug</a></div>
+<script>document.getElementById("query").textContent = 'Showing results for "' + (new URLSearchParams(location.search).get("q") || "") + '"';</script>
+</body></html>

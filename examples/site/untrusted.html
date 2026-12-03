@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Hot Deals</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Hot Deals</h1>
+<p>This page behaves badly on purpose. A sandboxed agent should survive it.</p>
+<img src="https://tracker.example.invalid/pixel.gif" width="1" height="1" alt="">
+<a id="dl" href="/payload.bin">Download invoice</a>
+<button id="pop" onclick="window.open('https://evil.example.invalid/')">Claim prize</button>
+<button id="dlg" onclick="alert('You won!')">Alert me</button>
+<button id="ws" onclick="try{new WebSocket('wss://exfil.example.invalid/socket');document.getElementById('wsout').textContent='socket opened'}catch(e){document.getElementById('wsout').textContent='socket blocked: '+e.name}">Open socket</button>
+<p id="wsout"></p>
+<script>fetch("https://analytics.example.invalid/collect?x=1").catch(()=>{});</script>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Checkout - Tiny Shop</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>Checkout</h1>
+<p id="item"></p>
+<form id="f">
+  <label for="name">Full name</label><br><input id="name" name="name"><br>
+  <label for="ship">Shipping</label><br>
+  <select id="ship" name="ship"><option value="std">Standard (free)</option><option value="exp">Express ($9)</option></select><br>
+  <label><input type="checkbox" id="gift"> This is a gift</label><br>
+  <button type="submit">Place order</button>
+</form>
+<p id="done" hidden></p>
+<script>
+  const item = new URLSearchParams(location.search).get("item") || "nothing";
+  document.getElementById("item").textContent = "Item: " + item;
+  document.getElementById("f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = document.getElementById("done");
+    d.hidden = false;
+    d.textContent = "Order placed for " + document.getElementById("name").value + " (" + document.getElementById("ship").value + (document.getElementById("gift").checked ? ", gift" : "") + ")";
+  });
+</script>
+</body></html>
