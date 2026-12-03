@@ -151,6 +151,8 @@ When the session closes, open `report.html` in the run folder to watch every ste
 
 Tips: keep `allowHosts` as small as possible, set `maxSteps` to what the task needs, and give the model the `snapshot` text and elements only, not raw HTML.
 
+Recipe: [Read YouTube search results](docs/youtube-recipe.md)
+
 ## Actions
 
 | action | fields | notes |
