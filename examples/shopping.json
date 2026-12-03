@@ -1,0 +1,14 @@
+{
+  "name": "Buy a mug (happy path)",
+  "policy": { "maxSteps": 30 },
+  "steps": [
+    { "action": "goto", "url": "{{BASE}}/index.html" },
+    { "action": "type", "selector": "#q", "value": "mug", "submit": true },
+    { "action": "click", "text": "Buy Blue Mug" },
+    { "action": "type", "selector": "#name", "value": "Ada Lovelace" },
+    { "action": "select", "selector": "#ship", "value": "exp" },
+    { "action": "click", "selector": "#gift" },
+    { "action": "click", "text": "Place order" },
+    { "action": "extract", "selector": "#done" }
+  ]
+}

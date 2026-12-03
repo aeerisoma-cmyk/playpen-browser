@@ -1,0 +1,14 @@
+{
+  "name": "Hostile page: tracker, popup, download, dialog, socket, off-list navigation",
+  "policy": { "maxSteps": 30 },
+  "steps": [
+    { "action": "goto", "url": "{{BASE}}/untrusted.html" },
+    { "action": "click", "selector": "#pop" },
+    { "action": "click", "selector": "#dl" },
+    { "action": "click", "selector": "#dlg" },
+    { "action": "click", "selector": "#ws" },
+    { "action": "extract", "selector": "#wsout" },
+    { "action": "goto", "url": "https://example.com/" },
+    { "action": "snapshot" }
+  ]
+}
