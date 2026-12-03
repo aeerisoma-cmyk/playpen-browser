@@ -13,7 +13,7 @@ const HELP = `playpen - a sandboxed browser for AI agents
 Usage:
   playpen run <script.json> [--out DIR] [--allow HOST]... [--max-steps N] [--headed]
   playpen serve [--out DIR] [--allow HOST]... [--max-steps N]   JSON lines on stdin, results on stdout
-  Playpen replay <run-dir|trace.json> [--out DIR]               re-run a recording and diff it
+  playpen replay <run-dir|trace.json> [--out DIR]               re-run a recording and diff it
   playpen report <run-dir>                                       build report.html from a recording
   playpen demo                                                   run the built-in demo, write a report
 
