@@ -1,10 +1,10 @@
-# agent-browser
+# Playpen
 
 **A sandboxed browser for AI agents.** It gives an agent a real Chrome to click around in, but with the network closed by default, hard step limits, no saved state, and a full recording you can replay.
 
 ![Replay viewer showing a hostile page](docs/replay-hostile.png)
 
-Letting an agent browse is risky. Pages can load trackers, open popups, push downloads, show dialogs, or open sockets to send data out. And when something goes wrong you want to see exactly what the agent did. agent-browser handles both:
+Letting an agent browse is risky. Pages can load trackers, open popups, push downloads, show dialogs, or open sockets to send data out. And when something goes wrong you want to see exactly what the agent did. Playpen handles both:
 
 - **Closed network.** Only `localhost` is reachable. You open specific hosts with `--allow example.com` (or `*.example.com`). Everything else is blocked at the request level, including images, XHR, redirects and WebSockets. Blocked requests are logged.
 - **Nothing persists.** Every session uses a throwaway Chrome profile that is deleted when the session closes. No cookies, no logins, no local storage carry over.
@@ -18,8 +18,8 @@ Letting an agent browse is risky. Pages can load trackers, open popups, push dow
 ## Quick start
 
 ```bash
-git clone https://github.com/aeerisoma-cmyk/agent-browser
-cd agent-browser
+git clone https://github.com/aeerisoma-cmyk/playpen-browser
+cd playpen-browser
 npm run demo      # runs two scripted sessions and writes HTML reports under ./runs
 npm test          # 18 tests, uses real Chrome
 ```
@@ -40,14 +40,14 @@ Demo output:
 
 That script visits a page that, on purpose, loads a tracker pixel, calls an analytics endpoint, opens a popup, offers a download, fires an alert, tries to open a WebSocket, and then the agent tries to navigate to an off-list site. All of it is stopped, and all of it shows up in the report.
 
-Chrome is found on your PATH. To use a specific binary: `AGENT_BROWSER_CHROME=/path/to/chrome`.
+Chrome is found on your PATH. To use a specific binary: `PLAYPEN_CHROME=/path/to/chrome`.
 
 ## Use it from an agent
 
 ### As a JSON-lines process
 
 ```bash
-node bin/agent-browser.js serve --allow example.com
+node bin/playpen.js serve --allow example.com
 ```
 
 Send one JSON action per line on stdin, read one JSON result per line on stdout:
@@ -80,9 +80,9 @@ See [examples/library.js](examples/library.js) for a longer version.
 ### As a script runner
 
 ```bash
-node bin/agent-browser.js run examples/shopping.json --serve-examples
-node bin/agent-browser.js replay runs/<your-run-dir>
-node bin/agent-browser.js report runs/<your-run-dir>
+node bin/playpen.js run examples/shopping.json --serve-examples
+node bin/playpen.js replay runs/<your-run-dir>
+node bin/playpen.js report runs/<your-run-dir>
 ```
 
 A script is just JSON:
@@ -103,7 +103,7 @@ Three steps: pick a transport, give the agent the action list, loop `snapshot ->
 **1. Start a session with a tight allowlist.**
 
 ```bash
-node bin/agent-browser.js serve --allow example.com --max-steps 30
+node bin/playpen.js serve --allow example.com --max-steps 30
 ```
 
 **2. Tell the model what it can do.** Paste this into the system prompt (adjust the host):
@@ -181,10 +181,10 @@ Recipe: [Read YouTube search results](docs/youtube-recipe.md)
 
 ## How it works
 
-agent-browser launches Chrome headless with a temporary profile and talks to it over the DevTools Protocol using Node's built-in WebSocket client (about 100 lines in `src/cdp.js`). It turns on request interception for the page and decides every request, redirects included, against the policy (`src/policy.js`). A small script injected before any page code blocks WebSocket and WebRTC to hosts outside the allowlist. Extra windows are closed as they appear, downloads are denied, and dialogs are dismissed. Each step is recorded with its result, the blocked requests it caused, a hash of the page text, and a screenshot. Replay compares those hashes.
+Playpen launches Chrome headless with a temporary profile and talks to it over the DevTools Protocol using Node's built-in WebSocket client (about 100 lines in `src/cdp.js`). It turns on request interception for the page and decides every request, redirects included, against the policy (`src/policy.js`). A small script injected before any page code blocks WebSocket and WebRTC to hosts outside the allowlist. Extra windows are closed as they appear, downloads are denied, and dialogs are dismissed. Each step is recorded with its result, the blocked requests it caused, a hash of the page text, and a screenshot. Replay compares those hashes.
 
 ```
-bin/agent-browser.js   CLI: run, serve, replay, report, demo
+bin/playpen.js   CLI: run, serve, replay, report, demo
 src/session.js         the sandboxed session and the action set
 src/policy.js          allowlist and limits
 src/cdp.js             Chrome launcher and DevTools client
@@ -198,7 +198,7 @@ src/server.js          tiny local server used by demos and tests
 
 This is a guard rail, not a virtual machine. Be clear about what it does not do:
 
-- Chrome runs with `--no-sandbox` so it works in containers. For hostile content, run agent-browser itself inside a container or VM.
+- Chrome runs with `--no-sandbox` so it works in containers. For hostile content, run Playpen itself inside a container or VM.
 - The allowlist works on host names. If you allow a host, you allow everything it serves, and it is not protected against DNS tricks that point an allowed name at an internal address.
 - `snapshot` marks elements with a `data-ab-ref` attribute, so pages can in theory notice it.
 - Page text returned to the agent is untrusted input. A page can contain text that tries to instruct the model. Treat extracted text as data.
@@ -214,7 +214,7 @@ This is a guard rail, not a virtual machine. Be clear about what it does not do:
 
 ## Credits
 
-Inspired by [hhammouch/online-browser](https://github.com/hhammouch/online-browser), a Bash script that runs a browser in Docker and opens it in a web page. agent-browser is an independent implementation with a different goal (browsers that agents control, with policy and replay) and shares no code with it.
+Inspired by [hhammouch/online-browser](https://github.com/hhammouch/online-browser), a Bash script that runs a browser in Docker and opens it in a web page. Playpen is an independent implementation with a different goal (browsers that agents control, with policy and replay) and shares no code with it.
 
 ## License
 
