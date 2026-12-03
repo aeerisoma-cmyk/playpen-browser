@@ -241,7 +241,7 @@ class Session {
 
   trace() {
     return {
-      version: 1, tool: "agent-browser", startedAt: this.startedAt, policy: this.policy,
+      version: 1, tool: "playpen", startedAt: this.startedAt, policy: this.policy,
       steps: this.steps, blocked: this.blocked, console: this.console,
     };
   }
