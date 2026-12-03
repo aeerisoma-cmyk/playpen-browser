@@ -1,5 +1,5 @@
 "use strict";
-// Using agent-browser as a library. Run with: node examples/library.js
+// Using Playpen as a library. Run with: node examples/library.js
 const path = require("node:path");
 const { Session, serve, writeReport } = require("../src");
 
