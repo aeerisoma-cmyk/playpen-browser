@@ -90,7 +90,7 @@ function guardFn(allowedJson) {
   };
   const NativeWS = window.WebSocket;
   window.WebSocket = function (url, protocols) {
-    if (!ok(url)) throw new DOMException("Blocked by agent-browser policy: " + url, "SecurityError");
+    if (!ok(url)) throw new DOMException("Blocked by Playpen policy: " + url, "SecurityError");
     return new NativeWS(url, protocols);
   };
   window.WebSocket.prototype = NativeWS.prototype;
