@@ -8,14 +8,14 @@ const { replay } = require("../src/replay");
 const { writeReport } = require("../src/report");
 const { serve } = require("../src/server");
 
-const HELP = `agent-browser - a sandboxed browser for AI agents
+const HELP = `playpen - a sandboxed browser for AI agents
 
 Usage:
-  agent-browser run <script.json> [--out DIR] [--allow HOST]... [--max-steps N] [--headed]
-  agent-browser serve [--out DIR] [--allow HOST]... [--max-steps N]   JSON lines on stdin, results on stdout
-  agent-browser replay <run-dir|trace.json> [--out DIR]               re-run a recording and diff it
-  agent-browser report <run-dir>                                       build report.html from a recording
-  agent-browser demo                                                   run the built-in demo, write a report
+  playpen run <script.json> [--out DIR] [--allow HOST]... [--max-steps N] [--headed]
+  playpen serve [--out DIR] [--allow HOST]... [--max-steps N]   JSON lines on stdin, results on stdout
+  Playpen replay <run-dir|trace.json> [--out DIR]               re-run a recording and diff it
+  playpen report <run-dir>                                       build report.html from a recording
+  playpen demo                                                   run the built-in demo, write a report
 
 Network is closed by default: only localhost is reachable. Use --allow example.com (or "*.example.com") to open more.
 In scripts, "{{BASE}}" is replaced with a local server for ./examples/site when --serve-examples is passed.`;
